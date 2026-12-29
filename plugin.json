@@ -1,0 +1,30 @@
+{
+  "pluginmetadataversion": 2,
+  "name": "NativeAOT Method Map",
+  "type": [
+    "helper"
+  ],
+  "api": [
+    "python3"
+  ],
+  "description": "Name .NET NativeAOT methods from the method map",
+  "longdescription": "NativeAOT Method Map names the functions of .NET NativeAOT executables and libraries. A NativeAOT image ships no symbols, but the compiler embeds a stack trace method map (the data .NET uses to print exception stack traces) that links each compiled method's entry point to its metadata. This plugin decodes that map and the embedded NativeFormat metadata in pure Python.\n\n## Features\n\n- Finds the NativeAOT ReadyToRun header by a signature scan of the data segments, validates its section table and reports the version. RTR versions 9 (.NET 8), 10 (.NET 9) and 16 (.NET 10) are supported; any other version stops with a report and changes nothing.\n- Names methods as `Namespace.Type+Nested::Method<GenericArgs>` and comments each entry point with the stack-trace signature, for example `Demo.App.Outer.Inner.Greet(String, Int32[], Int32&)`.\n- When the image was built without stack trace data, falls back to the reflection InvokeMap and marks those names as partial.\n- Classifies methods as framework or app code by namespace and assembly (System, Microsoft, Internal and Interop by default) and can tag them.\n- Coverage report (map entries, named functions, framework and app split, functions still unnamed, per-namespace and per-assembly counts) and a JSON export.\n- All changes are one undo step. Existing user names, names from debug information and names set by other plugins are kept unless Replace Existing Names is on; Remove Annotations restores earlier user names.\n\n## Usage\n\n- `Plugins > NativeAOT Method Map > Apply Method Names` names the methods and shows the report.\n- `Plugins > NativeAOT Method Map > Show Report` analyzes without changing the view.\n- `Plugins > NativeAOT Method Map > Export JSON...` writes every method name, address and signature to a file.\n- `Plugins > NativeAOT Method Map > Remove Annotations` removes the names, comments and tags this plugin applied.\n\nSettings are under the NativeAOT Method Map group. The plugin runs alongside binja-nativeaot (YungBinary), which recovers types, strings and virtual method slots; it is independent of it and keeps the names it sets. The format follows the public dotnet/runtime ILCompiler sources and Michal Strehovsky's NativeAOT notes; no code from them is used.",
+  "license": {
+    "name": "MIT",
+    "text": "MIT License\n\nCopyright (c) 2026 Kazuma Matsumoto\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+  },
+  "platforms": [
+    "Darwin",
+    "Linux",
+    "Windows"
+  ],
+  "installinstructions": {
+    "Darwin": "Install via the Extension Manager (Plugins > Manage Extensions).",
+    "Linux": "Install via the Extension Manager (Plugins > Manage Extensions).",
+    "Windows": "Install via the Extension Manager (Plugins > Manage Extensions)."
+  },
+  "dependencies": {},
+  "version": "1.0.0",
+  "author": "Kazuma Matsumoto",
+  "minimumbinaryninjaversion": 10601
+}
